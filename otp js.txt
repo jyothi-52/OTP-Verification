@@ -1,0 +1,38 @@
+let generatedOTP = "";
+
+function sendOTP() {
+
+    let mobile = document.getElementById("mobile").value;
+
+    if (mobile.length !== 10) {
+        document.getElementById("message").innerHTML =
+            "Enter a valid 10-digit mobile number";
+        document.getElementById("message").style.color = "red";
+        return;
+    }
+
+    generatedOTP = Math.floor(1000 + Math.random() * 9000);
+
+    alert("Your OTP is: " + generatedOTP);
+
+    document.getElementById("otpSection").style.display = "block";
+
+    document.getElementById("message").innerHTML =
+        "OTP Sent Successfully!";
+    document.getElementById("message").style.color = "green";
+}
+
+function verifyOTP() {
+
+    let enteredOTP = document.getElementById("otpInput").value;
+
+    if (enteredOTP == generatedOTP) {
+        document.getElementById("message").innerHTML =
+            "OTP Verified Successfully!";
+        document.getElementById("message").style.color = "green";
+    } else {
+        document.getElementById("message").innerHTML =
+            "Invalid OTP!";
+        document.getElementById("message").style.color = "red";
+    }
+}
